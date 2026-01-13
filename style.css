@@ -26,7 +26,7 @@ body {
   min-height: 100svh; /* mobile keyboard safe */
   background: var(--bg);
   display: flex;
-  align-items: center;
+  align-items: start;
   justify-content: center;
   color: var(--text);
   padding: 16px;
@@ -150,6 +150,130 @@ body {
 }
 
 /* ==================================================
+   Table
+================================================== */
+/* RESULT ANIMATION */
+.result-valid {
+  color: lime;
+  animation: pulse 0.6s ease-in-out;
+}
+
+.result-used {
+  color: red;
+  animation: shake 0.4s;
+}
+
+.result-invalid {
+  color: orange;
+  animation: shake 0.4s;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+/* HISTORY TABLE */
+#historyTable {
+  width: 100%;
+  margin-top: 15px;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed;
+  word-wrap: break-word;
+}
+
+#historyTable th,
+#historyTable td {
+  border: 1px solid #333;
+  padding: 6px;
+}
+
+#historyTable th {
+  background: #111;
+}
+
+@media screen and (max-width: 400px) {
+  #historyTable, #historyTable thead, #historyTable tbody, #historyTable th, #historyTable td, #historyTable tr {
+    display: block;
+  }
+  #historyTable thead tr { display: none; }
+  #historyTable tbody tr {
+    margin-bottom: 10px;
+    border: 1px solid #444;
+    padding: 5px;
+  }
+  #historyTable td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+  }
+  #historyTable td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    width: 45%;
+    text-align: left;
+    font-weight: bold;
+  }
+}
+
+/* PAGINATION BAR */
+#pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+#pagination button {
+  background: #1f2933;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  width: auto!important;
+}
+
+#pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#pagination .active {
+  background: #06b6d4;
+  color: #000;
+  font-weight: bold;
+}
+
+/* Clear history */
+#clearHistoryBtn {
+  background: #7f1d1d;
+}
+
+/* Mobile optimization */
+@media (max-width: 600px) {
+  #pagination button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
+
+
+/* ==================================================
    ANIMATIONS
 ================================================== */
 @keyframes spin {
@@ -172,9 +296,9 @@ body {
 
   .box {
     width: 100%;
-    max-width: 100%;         
-    min-height: 100svh;      
-    border-radius: 0;        
+    max-width: 100%;         /* 🔥 important */
+    min-height: 100svh;      /* full screen height */
+    border-radius: 0;        /* mobile app look */
     margin: 0;
     padding: 20px;
   }

@@ -1,38 +1,3 @@
-<!--<!DOCTYPE html>-->
-<!--<html>-->
-<!--<head>-->
-<!--  <title>Dashboard</title>-->
-<!--  <link rel="stylesheet" href="style.css">-->
-<!--  <script src="https://unpkg.com/html5-qrcode"></script>-->
-<!--</head>-->
-
-<!--<body>-->
-
-<!--  <div class="box">-->
-<!--    <h2>QR Scanner</h2>-->
-
-<!--     Button 1: Camera Scan -->
-<!--    <button onclick="startScan()">Camera Scan</button>-->
-<!--    <button onclick="enableInput('scanner')">Scanner Device</button>-->
-<!--    <button onclick="enableInput('manual')">Manual Input</button>-->
-
-<!--     Input Field (Scanner + Manual) -->
-   
-<!--    <input-->
-<!--      type="text"-->
-<!--      id="qrInput"-->
-<!--      class="qr-input"-->
-<!--      style="margin-top: 10px;"-->
-<!--      placeholder="Scan or type QR code and press Enter"-->
-<!--    />-->
-    
-<!--    <div id="reader"></div>-->
-<!--  </div>-->
-
-<!--  <script src="scan.js"></script>-->
-<!--</body>-->
-<!--</html>-->
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -47,12 +12,10 @@
   <div class="box">
     <h2>QR Scanner</h2>
 
-    <!-- Button 1: Camera Scan -->
     <button onclick="startScan()">Camera Scan</button>
     <button onclick="enableInput('scanner')">Scanner Device</button>
     <button onclick="enableInput('manual')">Manual Input</button>
 
-    <!-- Input Field (Scanner + Manual) -->
     <input
       type="text"
       id="qrInput"
@@ -61,15 +24,28 @@
       placeholder="Scan or type QR code and press Enter"
     />
 
-    <!-- Camera -->
     <div id="reader"></div>
 
-    <!-- ✅ RESULT SHOW HERE -->
+    <!-- RESULT -->
     <h3 id="result"></h3>
+
+    <!-- 📋 SCAN HISTORY -->
+    <!-- inside your .box -->
+    <table id="historyTable">
+      <thead>
+        <tr>
+          <th>QR Code</th>
+          <th>Status</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <!-- Pagination buttons + Clear history button auto generated -->
+
+
   </div>
 
   <script src="scan.js"></script>
 </body>
 </html>
-
-
