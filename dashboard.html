@@ -1,0 +1,75 @@
+<!--<!DOCTYPE html>-->
+<!--<html>-->
+<!--<head>-->
+<!--  <title>Dashboard</title>-->
+<!--  <link rel="stylesheet" href="style.css">-->
+<!--  <script src="https://unpkg.com/html5-qrcode"></script>-->
+<!--</head>-->
+
+<!--<body>-->
+
+<!--  <div class="box">-->
+<!--    <h2>QR Scanner</h2>-->
+
+<!--     Button 1: Camera Scan -->
+<!--    <button onclick="startScan()">Camera Scan</button>-->
+<!--    <button onclick="enableInput('scanner')">Scanner Device</button>-->
+<!--    <button onclick="enableInput('manual')">Manual Input</button>-->
+
+<!--     Input Field (Scanner + Manual) -->
+   
+<!--    <input-->
+<!--      type="text"-->
+<!--      id="qrInput"-->
+<!--      class="qr-input"-->
+<!--      style="margin-top: 10px;"-->
+<!--      placeholder="Scan or type QR code and press Enter"-->
+<!--    />-->
+    
+<!--    <div id="reader"></div>-->
+<!--  </div>-->
+
+<!--  <script src="scan.js"></script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>QR Scanner</h2>
+
+    <!-- Button 1: Camera Scan -->
+    <button onclick="startScan()">Camera Scan</button>
+    <button onclick="enableInput('scanner')">Scanner Device</button>
+    <button onclick="enableInput('manual')">Manual Input</button>
+
+    <!-- Input Field (Scanner + Manual) -->
+    <input
+      type="text"
+      id="qrInput"
+      class="qr-input"
+      style="margin-top: 10px;"
+      placeholder="Scan or type QR code and press Enter"
+    />
+
+    <!-- Camera -->
+    <div id="reader"></div>
+
+    <!-- ✅ RESULT SHOW HERE -->
+    <h3 id="result"></h3>
+  </div>
+
+  <script src="scan.js"></script>
+</body>
+</html>
+
+
